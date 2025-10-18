@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Styled Meter with Inner Gap</title>
+<style>
+  body {
+    background: #222;
+    color: white;
+    font-family: sans-serif;
+    padding: 2rem;
+  }
+
+  meter {
+    width: 300px;
+    height: 25px;
+    background: black;
+    border: none;
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden; /* ensures inner elements clip nicely */
+  }
+
+  /* Chrome / Edge / Safari */
+  meter::-webkit-meter-bar {
+    background: black;
+    border-radius: 10px;
+  }
+
+  meter::-webkit-meter-optimum-value {
+    background: linear-gradient(90deg, #00f, #0ff);
+    border-radius: 8px; /* smaller than parent to make space visually */
+    margin-left: 5px;   /* adds gap on the left */
+    margin-right: 5px;  /* optional, adds gap on right */
+  }
+
+  /* Unfortunately, -webkit-meter-optimum-value ignores margin in most browsers.
+     So we can fake the inset effect with box-shadow: */
+  meter::-webkit-meter-optimum-value {
+    background: linear-gradient(90deg, #00f, #0ff);
+    border-radius: 8px;
+    box-shadow: inset 5px 0 0 black, inset -5px 0 0 black; /* adds visual "padding" */
+  }
+
+  /* Firefox */
+  meter::-moz-meter-bar {
+    background: linear-gradient(90deg, #00f, #0ff);
+    border-radius: 8px;
+    box-shadow: inset 5px 0 0 black, inset -5px 0 0 black;
+  }
+</style>
+</head>
+<body>
+
+<h2>Meter with Inner Gap</h2>
+<meter value="0.7" min="0" max="1"></meter>
+
+</body>
+</html>

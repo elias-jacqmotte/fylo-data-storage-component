@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Text Balloon — CSS clip-path</title>
+  <style>
+    :root{
+      --bg: #0f172a;
+      --accent: linear-gradient(135deg,#06b6d4,#7c3aed);
+      --text: #ffffff;
+      --radius: 16px;
+    }
+
+    html,body{height:100%;}
+    body{
+      margin:0;
+      display:grid;
+      place-items:center;
+      background:var(--bg);
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      color:var(--text);
+      padding:40px;
+    }
+
+    /* Container so the bubble can resize naturally */
+    .wrap{max-width:680px;width:90%;}
+
+    /* The chat balloon itself */
+    .balloon{
+      position:relative;
+      display:inline-block;
+      padding:18px 20px;
+      background:var(--accent);
+      color:var(--text);
+      font-size:1rem;
+      line-height:1.4;
+      border-radius:var(--radius);
+      box-shadow:0 8px 30px rgba(2,6,23,0.6), 0 2px 6px rgba(0,0,0,0.25) inset;
+      max-width:52ch;
+      /* slight text selection highlight */
+      -webkit-user-select:text;
+      user-select:text;
+    }
+
+    /* The tail created with a pseudo-element + clip-path (triangle) */
+    .balloon::after{
+      content:"";
+      position:absolute;
+      left:22px;            /* adjust to move the tail horizontally */
+      bottom:-14px;         /* pulls the tail below the bubble */
+      width:36px;
+      height:36px;
+      /* Use clip-path to cut the pseudo-element into a triangle */
+      clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+      background:linear-gradient(135deg,#06b6d4 0%, #7c3aed 100%);
+      filter:drop-shadow(0 6px 10px rgba(2,6,23,0.45));
+      transform:translateY(0.5px); /* pixel-nudge for smoother join */
+    }
+
+    /* Variant: left / right alignment helpers */
+    .balloon.right{margin-left:auto}
+    .balloon.right::after{left:auto; right:22px; transform:translateY(0.5px) rotate(180deg)}
+
+    /* Optional: use clip-path on the main bubble for a 'comic' notch instead of border-radius
+       Uncomment the rule below to try it. Note: clip-path polygon will override border-radius.
+    .balloon {
+      clip-path: polygon(
+        6% 0%, 94% 0%, 100% 8%, 100% 84%, 94% 100%, 60% 100%, 52% 92%, 44% 100%, 6% 100%, 0% 84%, 0% 8%
+      );
+    }
+    */
+
+    /* Small responsive tweak */
+    @media (max-width:420px){
+      .balloon{padding:14px 16px; font-size:0.95rem}
+      .balloon::after{left:14px;width:30px;height:30px;bottom:-12px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="balloon">
+      Hey — this is a text balloon made using <code>clip-path</code> for the tail. It's responsive,
+      supports left/right placement (add the <code>right</code> class) and you can swap the
+      pseudo-element for a polygonal clip-path on the main bubble if you prefer a comic-y shape.
+    </div>
+
+    <div style="height:26px;"></div>
+
+    <div class="balloon right">
+      Here's the same bubble aligned to the right — the tail flips using a rotated pseudo-element.
+    </div>
+  </div>
+</body>
+</html>

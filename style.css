@@ -1,0 +1,403 @@
+/* ---------------------------- */
+/*             RESET            */
+/* ---------------------------- */
+
+/* https://piccalil.li/blog/a-modern-css-reset/ */
+
+/* Box sizing */
+/* Pseudo elements are also included since it is not automatically selected. */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    /* Calculating widths & heights easier */
+}
+
+/* Reset margins */
+/* Can be used to battle "collapsing margins" */
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+p,
+figure,
+picture {
+    margin: 0;
+}
+
+
+/* Design requires no bold to be used. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+    font-weight: 400;
+}
+
+
+/* Make images easier to work with */
+img,
+picture {
+    max-width: 100%;
+    /* display: block; */
+    /* This element has been commented out, since the "hidden" attribute won't work when display block is enabled. */
+}
+
+/* Make forms elements easier to work with */
+input,
+button,
+textarea,
+select {
+    font: inherit;
+    /* Default: font properties are not inherited for these elements */
+}
+
+/* Remove animations for people who've turned them off */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+
+/* ---------------------------- */
+/*      CUSTOM PROPERTIES       */
+/* ---------------------------- */
+:root {
+    transition-behavior: allow-discrete;
+    /* Allow for discrete rules to be animatable. Copy this to the location where it is used. This property is not inherited.*/
+    interpolate-size: allow-keywords;
+    /* Allows for animating to height auto */
+
+    /* Colors */
+    /* #### Primary #### */
+    --clr-grad-red: linear-gradient(90deg, hsl(6, 100%, 80%), hsl(335, 100%, 65%) );
+
+    /* #### Neutral #### */
+    --clr-blue-200: hsl(243, 100%, 93%);
+    --clr-grayish-blue: hsl(229, 7%, 55%);
+    --clr-blue-850: hsl(228, 56%, 26%);
+    --clr-blue-950: hsl(229, 57%, 11%);
+
+    /* Font */
+    /* #### Font size #### */
+    --fs-def: 0.875rem;
+    --fs-big: 2.5rem;
+
+    /* #### Font family #### */
+    --ff-Raleway: "Raleway", sans-serif;
+
+    /* #### Font weights #### */
+    --fw-400: 400;
+    --fw-700: 700;
+
+    /* Border radius */
+    --br-def: 1rem;
+    --br-small: 0.5rem;
+
+    /* Padding */
+    --padding-def: 1rem;
+    --padding-small: 0.75rem;
+
+}
+
+/* ---------------------------- */
+/*       UTILITY CLASSES        */
+/* ---------------------------- */
+.bold {
+    font-weight: var(--fw-700);
+}
+
+/* ---------------------------- */
+/*        PAGE SPECIFICS        */
+/* ---------------------------- */
+/* General selectors */
+/* ---------------------------- */
+body {
+    /* Apply font */
+    font-family: var(--ff-Raleway);
+    font-size: var(--fs-def);
+
+    height: 100vh;
+    padding-inline: 1rem;
+
+    /* Background image */
+    background-image: url(images/bg-mobile.png);
+    background-repeat: no-repeat;
+    background-size: auto 100%;
+    background-color: var(--clr-blue-950);
+
+    /* Grid setup */
+    display: grid;
+    grid-template-rows: 1fr auto;
+    gap: 1rem;
+}
+
+header, main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--padding-def);
+    background-color: var(--clr-blue-850);
+    border-radius: var(--br-def);
+    padding: 1rem;
+}
+
+header {
+    gap: 3rem;
+    padding: 3rem;
+    border-top-right-radius: 6rem;
+}
+
+main {
+    color: var(--clr-blue-200);
+    text-align: center;
+    position: relative;
+}
+
+h1 {
+    font-size: var(--fs-def);
+}
+
+/* Tried using the meter element - since this is semantically correcter. */
+/* Only not being able to insert padding into it, breaks how nice the element looks. */
+meter {
+    background-color: var(--clr-blue-950);
+    border-radius: var(--br-def);
+    border: none;
+    width: 300px;
+}
+
+meter::-webkit-meter-bar {
+    background: inherit;
+    border-radius: var(--br-def);
+}
+
+meter::-webkit-meter-optimum-value {
+    background-image: var(--clr-grad-red);
+    border: 0;
+    border-radius: inherit;
+}
+
+button {
+    background-color: var(--clr-blue-950);
+    border: 0;
+    padding: var(--padding-small);
+    border-radius: var(--br-small);
+    width: 50px;
+}
+
+footer {
+    text-align: center;
+    color: var(--clr-blue-200);
+}
+
+a,
+a:visited {
+    color: var(--clr-blue-200);
+    text-decoration: none;
+}
+
+a:hover,
+a:focus-visible {
+    text-decoration: underline;
+}
+
+/* Specific selectors */
+/* ---------------------------- */
+.content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.container {
+    display: flex;
+    gap: var(--padding-def);
+    flex: 1 1 0px;
+    flex-flow: wrap;
+}
+
+
+.meter-container {
+    background-color: var(--clr-blue-950);
+    width: 100%;
+    padding: 0.25rem;
+    border-radius: var(--br-def);
+}
+
+.meter {
+    width: calc(100% * 0.785);
+    background: var(--clr-grad-red);
+    height: .75rem;
+    border-radius: inherit;
+    position: relative;
+    animation: progressFill 1s;
+}
+
+.dot {
+    position: absolute;
+    height: 90%;
+    aspect-ratio: 1;
+    background-color: var(--clr-blue-200);
+    border-radius: 50%;
+    right: 0.25rem;
+
+    top: 50%;
+    transform: translateY(-50%);
+
+    animation: show 1s;
+}
+
+.outer-values {
+    margin-block: 1rem;
+    display: flex;
+    justify-content: space-between;
+}
+
+.amount-left {
+    position: absolute;
+
+    bottom: -40%;
+    left: 50%;
+    transform: translateX(-50%);
+
+
+    padding: var(--padding-def);
+    background-color: var(--clr-blue-200);
+    color: var(--clr-blue-950);
+
+    border-radius: var(--br-small);
+
+    text-transform: uppercase;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+
+    span {
+        font-size: var(--fs-big);
+    };
+
+    p {
+        color: var(--clr-blue-850);
+    }
+}
+
+/* Media query */
+/* ---------------------------- */
+@media (width > 465px) {
+    body {
+        background-size: 100%;
+
+    }
+}
+
+@media (width > 800px) {
+    body {
+        background-color: var(--clr-blue-950);
+        background-image: url(images/bg-desktop.png);
+        background-repeat: no-repeat;
+        background-size: auto;
+        background-position-y: 100%;
+
+        justify-items: center;
+    }
+
+    .content {
+        max-width: 62rem;
+        width: 100%;
+        display: grid;
+        gap: 3rem;
+        grid-auto-flow: column;
+        grid-template-columns: 2fr 3fr;
+        align-content: center;
+    }
+
+    header, main {
+        height: fit-content;
+        width: 100%;
+        place-self: flex-end;
+    }
+
+    main {
+        padding-top: 2rem;
+    }
+
+    .amount-left {
+        position: absolute;
+        /* border-bottom-right-radius: 0; */
+        z-index: 1;
+        width: 170px;
+        height: 100px;
+        border-radius: 0;
+
+        top: -40%;
+        left: auto;
+        right: -10%;
+
+        /* Horizontal axis - X (first argument) */
+        /* Vertical axis - Y (second argument) */
+        /* M - Tells the browser where to start the path */
+        /* Z - Tells the browser where the path stops */
+        /* L - Linear interpolation (straight line) */
+        /* A - Arc (smooth curve) */
+        /* clip-path: path("M 0 10 A 10 10 0 0 1 10 0 L 160 0 A 10 10 0 0 1 170 10 L 170 250 L 150 200 L 10 200 A 10 10 0 0 1 0 150 L 0 10 z"); */
+
+        clip-path: path("M 0 30 A 10 20 0 0 1 10 20 L 160 20 A 10 10 0 0 1 170 30 L 170 100 L 150 80 L 10 80 A 10 10 0 0 1 0 70 L 0 10 Z");
+
+        /* clip-path: polygon(10% 84%, 0% 74%, 0% 0%, 100% 0%, 100% 100%, 90% 84%); */
+    }
+
+    /* Not used anymore - Clip path used */
+    .balloon-point {
+        display: none;
+        position: absolute;
+        right: 0px;
+        top: 50%;
+        z-index: -1;
+        height: 60px;
+        background-color: var(--clr-blue-200);
+        border: 0;
+        width: 60px;
+        clip-path: polygon(100% 100%, 0 0, 100% 0);
+    }
+}
+
+@media (width > 1440px) {
+    body {
+        background-size: cover;
+    }
+}
+
+/* Animations */
+/* ---------------------------- */
+@keyframes progressFill {
+    from {
+        width: 0;
+    }
+
+    to {
+        width: calc(100% * 0.785);
+    }
+}
+
+@keyframes show {
+    from {
+        background-color: transparent;
+    } to {
+        background-color: var(--clr-blue-200);
+    }
+}
